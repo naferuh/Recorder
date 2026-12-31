@@ -14,8 +14,11 @@ Cada aba tem qualidade própria: Ultra, Alta, Média, Baixa ou Personalizada. Na
 
 Se uma forma de captura falhar ao iniciar, inclusive com exceção imediata, o Recorder tenta as próximas automaticamente: hardware, sem áudio, software a 30fps e sem áudio. Se uma tentativa começar mas não escrever quadro nenhum, ele troca de tentativa sozinho em poucos segundos em vez de fingir que grava. O log detalhado de cada tentativa, com quadros escritos/descartados e tamanho do arquivo, fica em `%AppData%\Recorder\recorder.log`.
 
+## Correção do stride NV12 (v1.5.4)
+O vídeo gravado saía diagonal porque o NV12 usava stride alinhado a 16 bytes (largura 264 virava linha de 272) e o codificador lia as linhas como compactas, deslocando cada linha. Agora o NV12 é compacto, sem padding: stride exatamente igual à largura par, tamanho de sample `largura*altura*3/2`, e `MF_MT_DEFAULT_STRIDE`/`MF_MT_SAMPLE_SIZE` declarando esses mesmos valores.
+
 ## Correção do AddBuffer (v1.5.3)
-As interfaces COM `IMFSample` e `IMFMediaType` agora trazem os 30 métodos de `IMFAttributes` achatados na ordem da vtable nativa: herança de interface COM no interop gerenciado não deslocava os métodos próprios, `AddBuffer` caía num slot de atributo e o Media Foundation respondia `0xC00D36E6` (MF_E_ATTRIBUTENOTFOUND), impedindo qualquer gravação. O NV12 usa stride alinhado a 16 bytes com padding e tamanho de sample `stride*altura*3/2`, declarados de forma coerente no buffer, na conversão e no tipo de entrada (`MF_MT_DEFAULT_STRIDE`, `MF_MT_SAMPLE_SIZE`, `MF_MT_FIXED_SIZE_SAMPLES`).
+As interfaces COM `IMFSample` e `IMFMediaType` agora trazem os 30 métodos de `IMFAttributes` achatados na ordem da vtable nativa: herança de interface COM no interop gerenciado não deslocava os métodos próprios, `AddBuffer` caía num slot de atributo e o Media Foundation respondia `0xC00D36E6` (MF_E_ATTRIBUTENOTFOUND), impedindo qualquer gravação.
 
 ## Correção da captura (v1.5.2)
 A textura de cada quadro capturado agora é obtida por QueryInterface direto no ponteiro da superfície WinRT (IIDs conferidos na documentação da Microsoft) e as chamadas Direct3D do quadro vão pela vtable, sem cast gerenciado: o cast anterior lançava "Specified cast is not valid" em todo quadro e nenhuma gravação começava. O log registra o erro inteiro, com tipo e pilha, na primeira ocorrência.
