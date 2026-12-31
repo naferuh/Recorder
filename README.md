@@ -14,6 +14,9 @@ Cada aba tem qualidade própria: Ultra, Alta, Média, Baixa ou Personalizada. Na
 
 Se uma forma de captura falhar ao iniciar, inclusive com exceção imediata, o Recorder tenta as próximas automaticamente: hardware, sem áudio, software a 30fps e sem áudio. Se uma tentativa começar mas não escrever quadro nenhum, ele troca de tentativa sozinho em poucos segundos em vez de fingir que grava. O log detalhado de cada tentativa, com quadros escritos/descartados e tamanho do arquivo, fica em `%AppData%\Recorder\recorder.log`.
 
+## Correção da captura (v1.5.2)
+A textura de cada quadro capturado agora é obtida por QueryInterface direto no ponteiro da superfície WinRT (IIDs conferidos na documentação da Microsoft) e as chamadas Direct3D do quadro vão pela vtable, sem cast gerenciado: o cast anterior lançava "Specified cast is not valid" em todo quadro e nenhuma gravação começava. O log registra o erro inteiro, com tipo e pilha, na primeira ocorrência.
+
 ## Desempenho da gravação (v1.5.1)
 A captura só processa um quadro a cada intervalo do fps escolhido (o monitor pode entregar 144 quadros/s; os extras caem antes de qualquer cópia), converte direto da textura da GPU para NV12, formato nativo do codificador H.264 por hardware, em buffers reutilizáveis e sem fila: quadro atrasado é descartado, nunca acumulado. Resolução, fps e bitrate têm tetos (2560x1440, 60fps até 1080p, ~0,18 bit/pixel) para o preset Ultra não travar o PC inteiro. Com escala 100%, a saída usa os pixels nativos da área, mesmo com a escala do Windows em 125%/150%. O cursor é definido uma vez ao iniciar e nunca alternado durante a gravação. Reconhecimento de mídia e moldura param de trabalhar enquanto grava.
 
