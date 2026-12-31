@@ -8,11 +8,14 @@ Gravador portable para Windows 10/11 x64, visual moderno com abas superiores.
 - **Mídia**: reconhece o vídeo aberto em navegadores (incluindo Firefox/Tor e Chromium) e players pelo elemento de vídeo da árvore de acessibilidade do Windows, pela tela cheia real ou pelo movimento real dos pixels quando o navegador não expõe o elemento. Grava exatamente a área do vídeo, aguardando os comandos do player sumirem. Vídeo vertical num player horizontal (ou o contrário) tem as barras pretas ou brancas do player detectadas pelos pixels, com confirmação em duas capturas, e recortadas: grava só o conteúdo real, inclusive em tela cheia. Sem estimar altura de barra ou comandos; a lista aparece na hora e o reconhecimento tem timeout com botão Cancelar, sem travar o app.
 - **Áudio**: sistema, microfone ou ambos, em WAV.
 
-Ao selecionar a fonte, uma moldura vermelha externa mostra exatamente a área que será gravada e acompanha continuamente mover, redimensionar e entrar/sair de tela cheia, sempre sobre a área precisa do vídeo. Ela some ao começar a gravar.
+Ao selecionar a fonte, uma moldura vermelha externa mostra exatamente a área que será gravada e acompanha continuamente mover, redimensionar e entrar/sair de tela cheia, sempre sobre a área precisa do vídeo. Ao começar a gravar, só a moldura some: o Recorder continua aberto e visível em todas as abas, inclusive Mídia, para pausar, parar e ligar/desligar o áudio sem ir à bandeja.
 
 Cada aba tem qualidade própria: Ultra, Alta, Média, Baixa ou Personalizada. Nas abas de vídeo dá para ativar/desativar o áudio antes e durante a gravação e incluir microfone.
 
-Se uma forma de captura falhar ao iniciar, inclusive com exceção imediata, o Recorder tenta as próximas automaticamente: hardware, sem áudio, software a 30fps e sem áudio. O log detalhado de cada tentativa fica em `%AppData%\Recorder\recorder.log`.
+Se uma forma de captura falhar ao iniciar, inclusive com exceção imediata, o Recorder tenta as próximas automaticamente: hardware, sem áudio, software a 30fps e sem áudio. Se uma tentativa começar mas não escrever quadro nenhum, ele troca de tentativa sozinho em poucos segundos em vez de fingir que grava. O log detalhado de cada tentativa, com quadros escritos/descartados e tamanho do arquivo, fica em `%AppData%\Recorder\recorder.log`.
+
+## Desempenho da gravação (v1.5.1)
+A captura só processa um quadro a cada intervalo do fps escolhido (o monitor pode entregar 144 quadros/s; os extras caem antes de qualquer cópia), converte direto da textura da GPU para NV12, formato nativo do codificador H.264 por hardware, em buffers reutilizáveis e sem fila: quadro atrasado é descartado, nunca acumulado. Resolução, fps e bitrate têm tetos (2560x1440, 60fps até 1080p, ~0,18 bit/pixel) para o preset Ultra não travar o PC inteiro. Com escala 100%, a saída usa os pixels nativos da área, mesmo com a escala do Windows em 125%/150%. O cursor é definido uma vez ao iniciar e nunca alternado durante a gravação. Reconhecimento de mídia e moldura param de trabalhar enquanto grava.
 
 Pasta de salvamento global, tema escuro por padrão com opção claro. Fechar a janela minimiza para a bandeja; pelo ícone da bandeja dá para abrir, verificar atualizações no GitHub e sair.
 
