@@ -18,7 +18,7 @@ Pasta de salvamento global, tema escuro por padrão com opção claro. Fechar a 
 
 ## Requisitos
 - Windows 10/11 x64
-- Microsoft Visual C++ Redistributable x64 (a maioria dos PCs já tem)
+- Nenhuma biblioteca externa: captura e codificação usam só APIs do próprio Windows (Windows.Graphics.Capture + Media Foundation), sem DLL de terceiros e sem Visual C++ Redistributable.
 
 ## Atualização
-Botão direito no ícone da bandeja, Verificar atualizações no GitHub. O próprio Recorder baixa o pacote da release mais recente de `naferuh/Recorder`, substitui o executável, apaga sobras e reabre. Nenhum zip manual. É um executável único: uma `ScreenRecorderLib.dll` solta na mesma pasta é sobra de versão antiga, pode ser incompatível e derrubar a gravação; o Recorder pré-carrega a DLL x64 que vai dentro dele antes de qualquer janela, apaga essa sobra no arranque e na atualização sem tocar nos outros arquivos da pasta, e grava com a cópia embutida, sem exigir fechar e reabrir.
+Botão direito no ícone da bandeja, Verificar atualizações no GitHub. O próprio Recorder baixa o pacote da release mais recente de `naferuh/Recorder`, substitui o executável, apaga sobras e reabre. Nenhum zip manual. É um executável único x64: uma `ScreenRecorderLib.dll` solta na mesma pasta é sobra de versão antiga (o motor atual não usa essa biblioteca) e é apagada no arranque e na atualização, sem tocar nos outros arquivos da pasta.
