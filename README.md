@@ -8,7 +8,7 @@ Gravador portable para Windows 10/11 x64, visual moderno com abas superiores.
 - **Mídia**: reconhece o vídeo aberto em navegadores (incluindo Firefox/Tor e Chromium) e players pelo elemento de vídeo da árvore de acessibilidade do Windows, pela tela cheia real ou pelo movimento real dos pixels quando o navegador não expõe o elemento. Grava exatamente a área do vídeo, aguardando os comandos do player sumirem. Sem estimar altura de barra ou comandos; a lista aparece na hora e o reconhecimento tem timeout com botão Cancelar, sem travar o app.
 - **Áudio**: sistema, microfone ou ambos, em WAV.
 
-Ao selecionar a fonte, uma moldura vermelha externa mostra exatamente a área que será gravada. Ela some ao começar a gravar.
+Ao selecionar a fonte, uma moldura vermelha externa mostra exatamente a área que será gravada e acompanha continuamente mover, redimensionar e entrar/sair de tela cheia, sempre sobre a área precisa do vídeo. Ela some ao começar a gravar.
 
 Cada aba tem qualidade própria: Ultra, Alta, Média, Baixa ou Personalizada. Nas abas de vídeo dá para ativar/desativar o áudio antes e durante a gravação e incluir microfone.
 
@@ -21,4 +21,4 @@ Pasta de salvamento global, tema escuro por padrão com opção claro. Fechar a 
 - Microsoft Visual C++ Redistributable x64 (a maioria dos PCs já tem)
 
 ## Atualização
-Botão direito no ícone da bandeja, Verificar atualizações no GitHub. O próprio Recorder baixa o pacote da release mais recente de `naferuh/Recorder`, substitui o executável, apaga sobras e reabre. Nenhum zip manual.
+Botão direito no ícone da bandeja, Verificar atualizações no GitHub. O próprio Recorder baixa o pacote da release mais recente de `naferuh/Recorder`, substitui o executável, apaga sobras e reabre. Nenhum zip manual. É um executável único: uma `ScreenRecorderLib.dll` solta na mesma pasta é sobra de versão antiga, pode ser incompatível e derrubar a gravação; o Recorder apaga essa sobra no arranque e na atualização, sem tocar nos outros arquivos da pasta, e grava com a DLL x64 que vai dentro dele.
