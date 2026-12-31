@@ -1,1 +1,1 @@
-{"downloadUrl":"https://github.com/naferuh/Recorder/releases/latest/download/Recorder.zip","notes":"Primeira versão: aplicação, tela com área redimensionável, mídia em navegadores sem controles e áudio.","version":"1.0.0"}
+{"downloadUrl": "https://github.com/naferuh/Recorder/releases/latest/download/Recorder.zip", "notes": "Visual novo com abas superiores, moldura mostrando a área que será gravada, mídia em tela cheia sem comandos e gravação que se recupera sozinha se uma forma de captura falhar.", "version": "1.1.0"}
