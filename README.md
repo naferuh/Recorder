@@ -5,7 +5,7 @@ Gravador portable para Windows 10/11 x64, visual moderno com abas superiores.
 ## Funções
 - **Aplicação**: grava um aplicativo ou jogo aberto, só a janela, com codificação por hardware.
 - **Tela**: área redimensionável com moldura estilo oCam. A moldura some ao gravar e não aparece no vídeo.
-- **Mídia**: reconhece o próprio elemento de vídeo aberto em navegadores e players pela árvore de acessibilidade do Windows, mesmo em tela cheia, e grava exatamente esse elemento. Sem estimar altura de barra ou comandos; se o vídeo não for reconhecido, ele não entra na lista.
+- **Mídia**: reconhece o próprio elemento de vídeo aberto em navegadores e players pela árvore de acessibilidade do Windows, mesmo em tela cheia, e grava exatamente esse elemento. Sem estimar altura de barra ou comandos; vídeos abertos sempre aparecem na lista; a gravação só usa o elemento reconhecido, sem recorte estimado.
 - **Áudio**: sistema, microfone ou ambos, em WAV.
 
 Ao selecionar a fonte, uma moldura vermelha externa mostra exatamente a área que será gravada. Ela some ao começar a gravar.
