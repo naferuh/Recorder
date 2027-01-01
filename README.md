@@ -67,3 +67,7 @@ Limite do equalizador: a captura raw é pedida e o log diz o caminho usado, mas 
 A 1.7.2 deixa a interface sem corte: pílulas menores com o texto em cima, abas sem canto cortado, atalhos e campos personalizados seguindo o tema, lista que atualiza sozinha, tempo maior com luz de estado e pause e pasta em ícone. Também corrige a ativação do áudio por processo.
 
 A causa de o áudio por processo não ativar era um erro nosso, já corrigido. Com isso, a captura raw e o comportamento do equalizador agora serão testados de verdade.
+
+## Correção do crash ao gravar (v1.7.3)
+
+A 1.7.3 corrige o crash ao gravar: a causa foi encontrada e corrigida. A mídia agora é só PiP, a lista desativa durante a gravação, a atualização foi corrigida, o layout foi rearranjado, as abas perderam o contorno branco e a aba passou a se chamar Aplicativo.
