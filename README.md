@@ -55,3 +55,10 @@ A 1.6.3 corrige a detecção do Picture-in-Picture do Edge, que não aparecia co
 A 1.7.0 reduz o delay ao gravar, corrige o escudo do PiP e faz o áudio tentar ignorar o equalizador do Windows. Os atalhos são trocáveis na interface, com padrão Ctrl+Alt+R, Ctrl+Alt+P e Ctrl+Alt+M. Também ganha play e pause da mídia pela própria interface, atualização dentro do app e fechamento completo pelo X, sem bandeja. A extensão antiga foi removida.
 
 Limites: o equalizador só fica fora se o Windows e o driver aceitarem a captura raw; o play e pause podem cair para a sessão de mídia atual do Windows; e um comando que já estiver visível no clique entra no começo da gravação.
+
+
+## Mouse sobre o PiP e aba Configurações (v1.7.1)
+
+Na 1.7.1 o mouse passa normal sobre o PiP sem acordar os comandos do player, e o play e pause da mídia ficam ativos durante a gravação. A nova aba Configurações reúne atalhos, tema, pasta de salvamento e atualização. A interface ganhou botões arredondados, pílulas de áudio, microfone e mouse, menus superiores inclinados e textos limpos.
+
+Limite do equalizador: a captura raw é pedida e o log diz o caminho usado, mas se o efeito estiver aplicado antes do ponto que o Windows entrega, não há como tirá-lo sem desligar o equalizador.
