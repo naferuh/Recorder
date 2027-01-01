@@ -1,5 +1,5 @@
 {
-  "version": "1.7.22",
-  "notes": "Timer da duração parado e alinhado, some sem PiP, botões invertidos de posição e arquivos bem menores.",
+  "version": "1.7.23",
+  "notes": "Conversão de vídeo pela placa de vídeo, sem travar no início, e timer alinhado.",
   "downloadUrl": "https://github.com/naferuh/Recorder/releases/latest/download/Recorder.zip"
 }
