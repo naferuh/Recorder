@@ -6,14 +6,24 @@ Gravador portable para Windows 10/11 x64, visual moderno com abas superiores.
 
 - **Aplicação**: grava um aplicativo ou jogo aberto, só a janela, com codificação por hardware.
 - **Tela**: área redimensionável com moldura estilo oCam. A moldura some ao gravar e não aparece no vídeo.
-- **Mídia**: detecta a janela Picture-in-Picture do Edge e do Firefox/Tor e grava por ela, sem extensão. O PiP entra primeiro na lista e já fica selecionado; um escudo transparente sobre a janela impede que o mouse acorde os comandos do player. Vídeo protegido por DRM não pode ser capturado direto; nesse caso o Recorder avisa.
+- **Mídia**: com a extensão companheira instalada no navegador, grava o vídeo da aba direto da fonte, sem os controles do player e sem a página ao redor, em qualquer resolução e mesmo com a aba minimizada ou em segundo plano. Vídeo protegido por DRM não pode ser capturado direto; nesse caso o Recorder avisa.
 - **Áudio**: sistema, microfone ou ambos, em WAV.
 
-Ao selecionar a fonte, uma moldura vermelha externa mostra exatamente a área que será gravada e acompanha continuamente mover, redimensionar e entrar/sair de tela cheia, sempre sobre a área precisa do vídeo. Ao começar a gravar, só a moldura some: o Recorder continua aberto e visível em todas as abas, inclusive Mídia, para pausar, parar e ligar/desligar o áudio sem sair da interface.
+Ao selecionar a fonte, uma moldura vermelha externa mostra exatamente a área que será gravada e acompanha continuamente mover, redimensionar e entrar/sair de tela cheia, sempre sobre a área precisa do vídeo. Ao começar a gravar, só a moldura some: o Recorder continua aberto e visível em todas as abas, inclusive Mídia, para pausar, parar e ligar/desligar o áudio sem ir à bandeja.
 
 Cada aba tem qualidade própria: Ultra, Alta, Média, Baixa ou Personalizada. Nas abas de vídeo dá para ativar/desativar o áudio antes e durante a gravação e incluir microfone.
 
 Se uma forma de captura falhar ao iniciar, inclusive com exceção imediata, o Recorder tenta as próximas automaticamente: hardware, sem áudio, software a 30fps e sem áudio. Se uma tentativa começar mas não escrever quadro nenhum, ele troca de tentativa sozinho em poucos segundos em vez de fingir que grava. O log detalhado de cada tentativa, com quadros escritos/descartados e tamanho do arquivo, fica em `%AppData%\Recorder\recorder.log`.
+
+## Mídia direta pela extensão companheira (v1.6.1)
+
+A 1.6.1 corrige o layout da aba Mídia, com o botão Instalar extensão visível e textos sem corte, além de deixar a extensão mais confiável.
+
+A captura de janela com a aba Mídia no primeiro plano funciona. O caminho principal é a mídia direta pela extensão: sem controles, sem a página ao redor e com o áudio sincronizado por baixo dos comandos. A aba Mídia só grava direto quando a extensão confirma que pegou a fonte; se não pegar, mostra o erro em vez de fingir.
+
+A extensão é instalada uma vez por navegador/perfil: clique em **Instalar extensão** na aba Mídia, arraste a pasta da extensão para a página de extensões do navegador e ative o modo desenvolvedor se o navegador pedir. Depois disso, abra o vídeo, volte ao Recorder e a aba Mídia reconhece a mídia sozinha.
+
+A gravação direta é validada antes de ser dada como salva: o Recorder confere se o arquivo final tem vídeo e áudio de verdade. Se a fonte cair no meio, o que já foi gravado é preservado.
 
 ## Correção do stride NV12 (v1.5.4)
 
@@ -31,7 +41,7 @@ A textura de cada quadro capturado agora é obtida por QueryInterface direto no 
 
 A captura só processa um quadro a cada intervalo do fps escolhido (o monitor pode entregar 144 quadros/s mesmo gravando a 30), os carimbos de tempo são relativos ao primeiro quadro e o encoder por hardware usa taxa de bits variável com qualidade constante. Se a codificação por hardware falhar no meio da gravação, o Recorder troca para software sozinho e avisa na barra de status, em vez de descartar o vídeo.
 
-Pasta de salvamento global, tema escuro por padrão com opção claro. Fechar pelo X fecha o Recorder completamente; não há bandeja.
+Pasta de salvamento global, tema escuro por padrão com opção claro. Fechar a janela minimiza para a bandeja; pelo ícone da bandeja dá para reabrir, gravar/pausar/parar e sair.
 
 ## Requisitos
 
@@ -40,7 +50,7 @@ Pasta de salvamento global, tema escuro por padrão com opção claro. Fechar pe
 
 ## Atualização
 
-A atualização é feita dentro do próprio app. O Recorder baixa o pacote novo do GitHub, confere o tamanho e o SHA-256, troca o executável e reinicia já na versão nova. Se a atualização falhar, a versão atual continua intacta.
+Botão direito no ícone da bandeja: **Verificar atualizações**. O Recorder baixa o pacote novo do GitHub, confere o tamanho e o SHA-256, troca o executável e reinicia já na versão nova. Se a atualização falhar, a versão atual continua intacta.
 
 ## Picture-in-Picture sem extensão (v1.6.2)
 
@@ -49,9 +59,3 @@ A aba Mídia agora detecta a janela Picture-in-Picture do Edge e do Firefox/Tor 
 ## Correção da detecção do PiP do Edge (v1.6.3)
 
 A 1.6.3 corrige a detecção do Picture-in-Picture do Edge, que não aparecia como mídia na aba e fazia a gravação ir para a janela do navegador. Agora o PiP entra primeiro na lista e já fica selecionado. Se a detecção falhar, o log de diagnóstico registra o que foi encontrado para ajudar a investigar.
-
-## Menos delay, atalhos e sem bandeja (v1.7.0)
-
-A 1.7.0 reduz o delay ao gravar, corrige o escudo do PiP e faz o áudio tentar ignorar o equalizador do Windows. Ganha atalhos globais Ctrl+Alt+R, Ctrl+Alt+P e Ctrl+Alt+M, play e pause da mídia pela própria interface, atualização dentro do app e fechamento completo pelo X, sem bandeja. A extensão antiga foi removida.
-
-Limites: o equalizador só fica fora se o Windows e o driver aceitarem a captura raw; o play e pause podem cair para a sessão de mídia atual do Windows; e um comando que já estiver visível no clique entra no começo da gravação.
