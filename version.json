@@ -1,5 +1,5 @@
 {
-  "version": "1.7.20",
-  "notes": "Gravar do início ao fim com duração detectada e trava anti-loop, timer com duração do vídeo, botões escritos, foco devolvido, glitch inicial e qualidade Ultra.",
+  "version": "1.7.21",
+  "notes": "Início cortando só meio segundo, botões na ordem nova, duração cinza ao lado da contagem sem til, horas no timer e stutter inicial corrigido.",
   "downloadUrl": "https://github.com/naferuh/Recorder/releases/latest/download/Recorder.zip"
 }
