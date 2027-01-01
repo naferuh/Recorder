@@ -1,5 +1,5 @@
 {
-  "version": "1.7.23",
-  "notes": "Conversão de vídeo pela placa de vídeo, sem travar no início, e timer alinhado.",
+  "version": "1.7.24",
+  "notes": "Gravar do Início ao Fim encerra meio segundo antes do fim, pela posição real do vídeo.",
   "downloadUrl": "https://github.com/naferuh/Recorder/releases/latest/download/Recorder.zip"
 }
