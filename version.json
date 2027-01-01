@@ -1,1 +1,1 @@
-{"downloadUrl": "https://github.com/naferuh/Recorder/releases/latest/download/Recorder.zip", "notes": "Bypass de áudio pelo caminho documentado e pulse em onda vermelha.", "version": "1.7.12"}
+{"downloadUrl": "https://github.com/naferuh/Recorder/releases/latest/download/Recorder.zip", "notes": "Fallback de áudio garantido, raw em thread própria e pulse em onda vermelha.", "version": "1.7.13"}
