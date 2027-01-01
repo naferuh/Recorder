@@ -56,9 +56,14 @@ A 1.7.0 reduz o delay ao gravar, corrige o escudo do PiP e faz o áudio tentar i
 
 Limites: o equalizador só fica fora se o Windows e o driver aceitarem a captura raw; o play e pause podem cair para a sessão de mídia atual do Windows; e um comando que já estiver visível no clique entra no começo da gravação.
 
-
 ## Mouse sobre o PiP e aba Configurações (v1.7.1)
 
 Na 1.7.1 o mouse passa normal sobre o PiP sem acordar os comandos do player, e o play e pause da mídia ficam ativos durante a gravação. A nova aba Configurações reúne atalhos, tema, pasta de salvamento e atualização. A interface ganhou botões arredondados, pílulas de áudio, microfone e mouse, menus superiores inclinados e textos limpos.
 
 Limite do equalizador: a captura raw é pedida e o log diz o caminho usado, mas se o efeito estiver aplicado antes do ponto que o Windows entrega, não há como tirá-lo sem desligar o equalizador.
+
+## Interface sem corte e áudio por processo (v1.7.2)
+
+A 1.7.2 deixa a interface sem corte: pílulas menores com o texto em cima, abas sem canto cortado, atalhos e campos personalizados seguindo o tema, lista que atualiza sozinha, tempo maior com luz de estado e pause e pasta em ícone. Também corrige a ativação do áudio por processo.
+
+A causa de o áudio por processo não ativar era um erro nosso, já corrigido. Com isso, a captura raw e o comportamento do equalizador agora serão testados de verdade.
