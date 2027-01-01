@@ -14,7 +14,10 @@ Cada aba tem qualidade própria: Ultra, Alta, Média, Baixa ou Personalizada. Na
 
 Se uma forma de captura falhar ao iniciar, inclusive com exceção imediata, o Recorder tenta as próximas automaticamente: hardware, sem áudio, software a 30fps e sem áudio. Se uma tentativa começar mas não escrever quadro nenhum, ele troca de tentativa sozinho em poucos segundos em vez de fingir que grava. O log detalhado de cada tentativa, com quadros escritos/descartados e tamanho do arquivo, fica em `%AppData%\Recorder\recorder.log`.
 
-## Mídia direta pela extensão companheira (v1.6.0)
+## Mídia direta pela extensão companheira (v1.6.1)
+
+A 1.6.1 corrige o layout da aba Mídia, com o botão Instalar extensão visível e textos sem corte, além de deixar a extensão mais confiável.
+
 A captura de janela da aba Mídia lagava, recortava os cantos errado e deixava os comandos do player aparecerem. Agora o caminho principal é a extensão companheira: `captureStream()` do elemento de vídeo entrega só a camada do vídeo, abaixo dos controles, com áudio sincronizado na mesma `MediaRecorder` (MP4 H.264+AAC quando o navegador oferece, senão WebM). Sem barras e em escala 100% o stream vai direto ao codificador do navegador, sem cópia; com barras pretas/brancas ou escala menor, só o retângulo do conteúdo é desenhado (GPU) antes de codificar. Os chunks vão para o Recorder em `127.0.0.1` e o arquivo cai na pasta escolhida, com pausa/continuar e liga/desliga de áudio pelo app. Microfone não entra nesse caminho.
 
 ## Correção do stride NV12 (v1.5.4)
