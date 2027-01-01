@@ -71,3 +71,7 @@ A causa de o áudio por processo não ativar era um erro nosso, já corrigido. C
 ## Correção do crash ao gravar (v1.7.3)
 
 A 1.7.3 corrige o crash ao gravar: a causa foi encontrada e corrigida. A mídia agora é só PiP, a lista desativa durante a gravação, a atualização foi corrigida, o layout foi rearranjado, as abas perderam o contorno branco e a aba passou a se chamar Aplicativo.
+
+## Áudio por processo e interface formal (v1.7.4)
+
+A 1.7.4 corrige a ativação do áudio por processo, deixa a interface mais formal, revisa os temas, aumenta o escudo do PiP e mostra o status Vídeo Salvo ao terminar.
