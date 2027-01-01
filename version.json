@@ -1,1 +1,1 @@
-{"downloadUrl": "https://github.com/naferuh/Recorder/releases/latest/download/Recorder.zip", "notes": "Fallback de áudio garantido, raw em thread própria e pulse em onda vermelha.", "version": "1.7.13"}
+{"downloadUrl": "https://github.com/naferuh/Recorder/releases/latest/download/Recorder.zip", "notes": "Áudio sem equalização: enumerador por CoCreateInstance explícito.", "version": "1.7.14"}
