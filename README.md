@@ -75,3 +75,7 @@ A 1.7.3 corrige o crash ao gravar: a causa foi encontrada e corrigida. A mídia 
 ## Áudio por processo e interface formal (v1.7.4)
 
 A 1.7.4 corrige a ativação do áudio por processo, deixa a interface mais formal, revisa os temas, aumenta o escudo do PiP e mostra o status Vídeo Salvo ao terminar.
+
+## Atualização e áudio por processo refeito (v1.7.5)
+
+A 1.7.5 corrige a atualização para não dar erro, refaz o áudio por processo, corrige o pico inicial do áudio e ajusta a interface.
