@@ -45,3 +45,8 @@ Botão direito no ícone da bandeja, Verificar atualizações no GitHub. O próp
 ## Picture-in-Picture sem extensão (v1.6.2)
 
 A aba Mídia agora detecta a janela Picture-in-Picture do Edge e do Firefox/Tor e grava por ela sem exigir a extensão companheira. A gravação começa imediatamente e um escudo transparente sobre a janela impede que o mouse acorde os comandos do player. Limites: comandos que já estiverem visíveis podem aparecer, as legendas dependem do que o PiP mostra, conteúdo protegido por DRM pode não ser capturado e a qualidade acompanha o tamanho da janela PiP — janela maior, imagem melhor.
+
+
+## Correção da detecção do PiP do Edge (v1.6.3)
+
+A 1.6.3 corrige a detecção do Picture-in-Picture do Edge, que não aparecia como mídia na aba e fazia a gravação ir para a janela do navegador. Agora o PiP entra primeiro na lista e já fica selecionado. Se a detecção falhar, o log de diagnóstico registra o que foi encontrado para ajudar a investigar.
