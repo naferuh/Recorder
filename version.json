@@ -1,5 +1,5 @@
 {
-  "version": "1.7.21",
-  "notes": "Início cortando só meio segundo, botões na ordem nova, duração cinza ao lado da contagem sem til, horas no timer e stutter inicial corrigido.",
+  "version": "1.7.22",
+  "notes": "Timer da duração parado e alinhado, some sem PiP, botões invertidos de posição e arquivos bem menores.",
   "downloadUrl": "https://github.com/naferuh/Recorder/releases/latest/download/Recorder.zip"
 }
