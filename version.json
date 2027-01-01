@@ -1,5 +1,5 @@
 {
-  "version": "1.7.25",
-  "notes": "Estimativa de duração mais precisa e gravação pela placa de vídeo sem cair pra software.",
+  "version": "1.7.26",
+  "notes": "Gravação pela placa de vídeo corrigida, timer de duração no Firefox e espaço menor entre os tempos.",
   "downloadUrl": "https://github.com/naferuh/Recorder/releases/latest/download/Recorder.zip"
 }
