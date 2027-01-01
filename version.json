@@ -1,5 +1,5 @@
 {
-  "version": "1.7.24",
-  "notes": "Gravar do Início ao Fim encerra meio segundo antes do fim, pela posição real do vídeo.",
+  "version": "1.7.25",
+  "notes": "Estimativa de duração mais precisa e gravação pela placa de vídeo sem cair pra software.",
   "downloadUrl": "https://github.com/naferuh/Recorder/releases/latest/download/Recorder.zip"
 }
