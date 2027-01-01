@@ -1,5 +1,5 @@
 {
-  "version": "1.7.26",
-  "notes": "Gravação pela placa de vídeo corrigida, timer de duração no Firefox e espaço menor entre os tempos.",
+  "version": "1.7.27",
+  "notes": "Display do tempo do vídeo corrigido no Firefox.",
   "downloadUrl": "https://github.com/naferuh/Recorder/releases/latest/download/Recorder.zip"
 }
