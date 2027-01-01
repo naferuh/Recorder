@@ -40,3 +40,8 @@ Pasta de salvamento global, tema escuro por padrão com opção claro. Fechar a 
 
 ## Atualização
 Botão direito no ícone da bandeja, Verificar atualizações no GitHub. O próprio Recorder baixa o pacote da release mais recente de `naferuh/Recorder`, substitui o executável, apaga sobras e reabre. Nenhum zip manual. É um executável único x64: uma `ScreenRecorderLib.dll` solta na mesma pasta é sobra de versão antiga (o motor atual não usa essa biblioteca) e é apagada no arranque e na atualização, sem tocar nos outros arquivos da pasta.
+
+
+## Picture-in-Picture sem extensão (v1.6.2)
+
+A aba Mídia agora detecta a janela Picture-in-Picture do Edge e do Firefox/Tor e grava por ela sem exigir a extensão companheira. A gravação começa imediatamente e um escudo transparente sobre a janela impede que o mouse acorde os comandos do player. Limites: comandos que já estiverem visíveis podem aparecer, as legendas dependem do que o PiP mostra, conteúdo protegido por DRM pode não ser capturado e a qualidade acompanha o tamanho da janela PiP — janela maior, imagem melhor.
